@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Plus, Users, Key, Globe, Pencil, Trash2, X, Target } from 'lucide-react';
+import { Plus, Users, Key, Globe, Pencil, Trash2, X, Target, Copy } from 'lucide-react';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 const DEFAULT_URL = 'https://api.utmify.com.br/api-credentials/orders';
@@ -179,6 +179,51 @@ export default function AccountsPage() {
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Target size={14} /> Pixel: {acc.pixelId || 'Não Config.'}</span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Key size={14} /> API Key OK</span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><Globe size={14} /> Webhook Pronto</span>
+                    </div>
+
+                    {/* TikTok Tracking Snippet */}
+                    <div style={{ 
+                      marginTop: '1rem', 
+                      background: 'rgba(0,0,0,0.2)', 
+                      padding: '0.75rem', 
+                      borderRadius: '8px', 
+                      border: '1px solid var(--card-border)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.5rem'
+                    }}>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: '600', textTransform: 'uppercase' }}>Tracking Link TikTok</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <code style={{ 
+                          fontSize: '0.75rem', 
+                          color: 'var(--success)', 
+                          wordBreak: 'break-all',
+                          flex: 1,
+                          opacity: 0.8
+                        }}>
+                          ?utm_source={acc.name}&utm_campaign=__CAMPAIGN_NAME__|__CAMPAIGN_ID__&utm_medium=__AID_NAME__|__AID__&utm_content=__CID_NAME__|__CID__&utm_term=__PLACEMENT__&utm_id=__CAMPAIGN_ID__
+                        </code>
+                        <button 
+                          onClick={() => {
+                            const text = `?utm_source=${acc.name}&utm_campaign=__CAMPAIGN_NAME__|__CAMPAIGN_ID__&utm_medium=__AID_NAME__|__AID__&utm_content=__CID_NAME__|__CID__&utm_term=__PLACEMENT__&utm_id=__CAMPAIGN_ID__`;
+                            navigator.clipboard.writeText(text);
+                            alert(`📋 UTM de "${acc.name}" copiada!`);
+                          }}
+                          style={{ 
+                            padding: '0.4rem', 
+                            borderRadius: '6px', 
+                            background: 'var(--accent)', 
+                            color: 'white',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                          }}
+                          title="Copiar Link de Rastreio"
+                        >
+                          <Copy size={14} />
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
